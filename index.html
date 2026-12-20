@@ -14,8 +14,6 @@
     --line: #e4e1da;
     --accent: #b8661f;
     --accent-hover: #9a5317;
-    --badge-bg: #f4ebe2;
-    --badge-text: #8a4912;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -26,8 +24,6 @@
       --line: #2b2c32;
       --accent: #d98236;
       --accent-hover: #ea954b;
-      --badge-bg: #2a2016;
-      --badge-text: #ebb07a;
     }
   }
   * { box-sizing: border-box; margin: 0; }
@@ -38,18 +34,7 @@
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 720px; margin: 0 auto; padding: 64px 24px 56px; }
-  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
-  .badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--badge-bg);
-    color: var(--badge-text);
-  }
+  h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; }
   .lead { margin-top: 18px; font-size: 17px; color: var(--text); }
   .cta-row { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
@@ -83,8 +68,20 @@
   }
   .card h2 { font-size: 17px; font-weight: 650; margin-bottom: 8px; }
   .card p { font-size: 15px; color: var(--muted); }
-  .sv {
+  .inception {
     margin-top: 36px;
+    padding: 28px 0 4px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+  }
+  .inception a { display: inline-block; line-height: 0; }
+  .inception img { display: block; width: 160px; height: auto; }
+  .inception p { flex: 1 1 280px; font-size: 15px; color: var(--muted); }
+  .sv {
+    margin-top: 32px;
     padding-top: 24px;
     border-top: 1px solid var(--line);
     color: var(--muted);
@@ -102,15 +99,13 @@
   }
   dt { color: var(--muted); }
   a { color: var(--accent); }
-  footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 48px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .legal { margin-top: 8px; }
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <h1>Jakup Güven AB</h1>
-    <span class="badge">NVIDIA Inception Member</span>
-  </div>
+  <h1>Jakup Güven AB</h1>
 
   <p class="lead">
     Jakup Güven AB is a Swedish AI systems company building
@@ -130,7 +125,7 @@
       <p>
         Turnkey local AI servers deployed directly inside customer offices for accounting, auditing, legal,
         and healthcare teams. Runs 35B-180B open-weight MoE models with up to 1M-token context and sub-4-bit
-        Volta/Ampere Tensor Core kernels so confidential documents never leave the premises.
+        Tensor Core kernels so confidential documents never leave the premises.
       </p>
     </section>
 
@@ -144,12 +139,26 @@
     </section>
   </div>
 
+  <section class="inception" aria-label="NVIDIA Inception Program">
+    <a href="https://www.nvidia.com/en-us/startups/" rel="noopener noreferrer" target="_blank">
+      <picture>
+        <source srcset="assets/nvidia-inception-badge-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="assets/nvidia-inception-badge-light.png" alt="NVIDIA Inception Program" width="160" height="59">
+      </picture>
+    </a>
+    <p>
+      Jakup Güven AB is a member of the NVIDIA Inception program, which supports startups advancing
+      AI and accelerated computing.
+    </p>
+  </section>
+
   <section class="sv" lang="sv">
     <p>
       <strong>Svenska:</strong> Jakup Güven AB i Malmö utvecklar och levererar
       <a href="https://ai-box.se">AI-Box</a>, färdiga lokala AI-servrar för redovisnings-, revisions-,
       jurist- och vårdverksamheter med höga krav på sekretess och GDPR. Modellerna körs direkt på kontoret
       med vår egen CUDA-inferensmotor och svenska kunskapsbaser så att inga kunduppgifter lämnar lokalen.
+      Jakup Güven AB är medlem i NVIDIA Inception program.
     </p>
   </section>
 
@@ -161,7 +170,10 @@
     <dt>Contact</dt><dd><a href="mailto:jakup@jakupguven.se">jakup@jakupguven.se</a></dd>
   </dl>
 
-  <footer>&copy; 2026 Jakup Güven AB. All rights reserved.</footer>
+  <footer>
+    <p>&copy; 2026 Jakup Güven AB. All rights reserved.</p>
+    <p class="legal">&copy; 2026 NVIDIA, the NVIDIA logo, CUDA, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</p>
+  </footer>
 </main>
 </body>
 </html>
