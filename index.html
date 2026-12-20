@@ -1,47 +1,167 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jakup Güven AB</title>
-<meta name="description" content="Jakup Güven AB utvecklar lokala AI-system för företag med känsliga data.">
+<title>Jakup Güven AB | AI-Box On-Premise AI &amp; Sparse MoE Systems</title>
+<meta name="description" content="Jakup Güven AB builds AI-Box (ai-box.se): private, on-premise AI inference servers, custom CUDA C++ engines, and compact sparse MoE models for European organizations.">
 <style>
-  :root { --bg: #fbfaf8; --text: #1d1d1f; --muted: #5f6368; --line: #e3e1dc; --accent: #1f4e79; }
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #585c63;
+    --line: #e4e1da;
+    --accent: #b8661f;
+    --accent-hover: #9a5317;
+    --badge-bg: #f4ebe2;
+    --badge-text: #8a4912;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #141416; --text: #ececec; --muted: #a0a0a6; --line: #2c2c30; --accent: #8db8e8; }
+    :root {
+      --bg: #121214;
+      --surface: #1a1a1e;
+      --text: #f0f0f2;
+      --muted: #a1a4ac;
+      --line: #2b2c32;
+      --accent: #d98236;
+      --accent-hover: #ea954b;
+      --badge-bg: #2a2016;
+      --badge-text: #ebb07a;
+    }
   }
   * { box-sizing: border-box; margin: 0; }
-  body { background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 72px 20px 48px; }
-  h1 { font-size: 30px; font-weight: 650; letter-spacing: -0.01em; }
-  .lead { margin-top: 18px; }
-  .en { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
-  dl { margin-top: 40px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; font-size: 15px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 24px 56px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+  }
+  .lead { margin-top: 18px; font-size: 17px; color: var(--text); }
+  .cta-row { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+  .grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card h2 { font-size: 17px; font-weight: 650; margin-bottom: 8px; }
+  .card p { font-size: 15px; color: var(--muted); }
+  .sv {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .sv strong { color: var(--text); }
+  dl {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    font-size: 15px;
+  }
   dt { color: var(--muted); }
   a { color: var(--accent); }
-  footer { margin-top: 56px; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Jakup Güven AB</h1>
+  <div class="top">
+    <h1>Jakup Güven AB</h1>
+    <span class="badge">NVIDIA Inception Member</span>
+  </div>
 
-  <p class="lead">Vi utvecklar lokala AI-system för företag och verksamheter med känsliga uppgifter: språkmodeller som
-  körs på en egen server i kundens lokaler, så att dokument och samtal stannar hos kunden.</p>
-  <p class="lead">Mer information kommer. Hör gärna av dig.</p>
+  <p class="lead">
+    Jakup Güven AB is a Swedish AI systems company building
+    <a href="https://ai-box.se"><strong>AI-Box</strong></a>: private, on-premise AI inference servers,
+    custom CUDA C++ inference engines, and compact open-weight sparse Mixture-of-Experts (MoE) models for
+    regulated European businesses.
+  </p>
 
-  <p class="en" lang="en">Jakup Güven AB develops local AI systems for organisations that handle sensitive information:
-  language models that run on a server on the customer's own premises, so documents and conversations stay with the
-  customer. More information is coming soon.</p>
+  <div class="cta-row">
+    <a class="btn" href="https://ai-box.se">Visit AI-Box (ai-box.se) &rarr;</a>
+    <a class="btn btn-secondary" href="mailto:jakup@jakupguven.se">jakup@jakupguven.se</a>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>AI-Box On-Premise Platform</h2>
+      <p>
+        Turnkey local AI servers deployed directly inside customer offices for accounting, auditing, legal,
+        and healthcare teams. Runs 35B-180B open-weight MoE models with up to 1M-token context and sub-4-bit
+        Volta/Ampere Tensor Core kernels so confidential documents never leave the premises.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Model &amp; Inference R&amp;D</h2>
+      <p>
+        In-house development of high-efficiency sparse MoE architectures, quantization-aware training
+        (NVFP4/IQ2/IQ3), speculative block drafting (DFlash2), and custom CUDA C++ inference software
+        engineered for accessible enterprise NVIDIA GPUs.
+      </p>
+    </section>
+  </div>
+
+  <section class="sv" lang="sv">
+    <p>
+      <strong>Svenska:</strong> Jakup Güven AB i Malmö utvecklar och levererar
+      <a href="https://ai-box.se">AI-Box</a>, färdiga lokala AI-servrar för redovisnings-, revisions-,
+      jurist- och vårdverksamheter med höga krav på sekretess och GDPR. Modellerna körs direkt på kontoret
+      med vår egen CUDA-inferensmotor och svenska kunskapsbaser så att inga kunduppgifter lämnar lokalen.
+    </p>
+  </section>
 
   <dl>
-    <dt>Företag</dt><dd>Jakup Güven AB</dd>
-    <dt>Org.nr</dt><dd>559582-8921</dd>
-    <dt>Säte</dt><dd>Malmö</dd>
-    <dt>Kontakt</dt><dd><a href="mailto:jakup@jakupguven.se">jakup@jakupguven.se</a></dd>
+    <dt>Company</dt><dd>Jakup Güven AB</dd>
+    <dt>Org.nr / VAT</dt><dd>559582-8921 / SE559582892101</dd>
+    <dt>Headquarters</dt><dd>Malmö, Sweden</dd>
+    <dt>Flagship Product</dt><dd><a href="https://ai-box.se">https://ai-box.se</a></dd>
+    <dt>Contact</dt><dd><a href="mailto:jakup@jakupguven.se">jakup@jakupguven.se</a></dd>
   </dl>
 
-  <footer>© 2026 Jakup Güven AB</footer>
+  <footer>&copy; 2026 Jakup Güven AB. All rights reserved.</footer>
 </main>
 </body>
 </html>
